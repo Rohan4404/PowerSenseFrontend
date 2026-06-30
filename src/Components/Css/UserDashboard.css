@@ -1,0 +1,60 @@
+/* Base styling for the scroll container */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-height: 350px;
+  overflow-y: auto;
+
+  /* Firefox scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #00d1d1 #676565;
+}
+
+/* Responsive grid columns */
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* WebKit scrollbar styles */
+.grid::-webkit-scrollbar {
+  width: 12px; /* Slightly wider to support rounded caps */
+  background: transparent;
+}
+
+/* Remove top/bottom arrow buttons */
+.grid::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+}
+
+/* Track */
+.grid::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 9999px;
+  margin: 4px 0; /* Add margin to show rounded ends clearly */
+}
+
+/* Thumb */
+.grid::-webkit-scrollbar-thumb {
+  background: #00d1d1;
+  border-radius: 9999px; /* Fully rounded (capsule) ends */
+  min-height: 40px;
+  border: 2px solid #ffffff; /* Optional: adds spacing from track */
+}
+
+.grid::-webkit-scrollbar-thumb:hover {
+  background: #00a8a8;
+}

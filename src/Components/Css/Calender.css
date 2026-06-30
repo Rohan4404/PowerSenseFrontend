@@ -1,0 +1,50 @@
+@media (max-width: 768px) {
+  .mobile-datepicker.react-datepicker {
+    width: 100% !important;
+    max-width: 130px;
+    font-size: 10px;
+    overflow: hidden;
+  }
+
+  .mobile-datepicker .react-datepicker__month-container {
+    width: 100%;
+  }
+
+  .mobile-datepicker .react-datepicker__header {
+    padding: 2px;
+    font-size: 0.6rem;
+  }
+
+  .mobile-datepicker .react-datepicker__current-month {
+    font-size: 0.6rem;
+  }
+
+  .mobile-datepicker .react-datepicker__navigation {
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    font-size: 0.6rem;
+  }
+
+  .mobile-datepicker .react-datepicker__day-name,
+  .mobile-datepicker .react-datepicker__day {
+    width: 1.1rem;
+    line-height: 1.1rem;
+    margin: 0px;
+    font-size: 0.55rem;
+  }
+
+  .mobile-datepicker .react-datepicker__week {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-datepicker .react-datepicker__day-names {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+  }
+}

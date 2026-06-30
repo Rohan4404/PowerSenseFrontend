@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body,
+html {
+  background-color: #060d1a;
+}
+
+/* For WebKit browsers (Chrome, Edge, Safari) */
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #060d1a;
+  border-radius: 4px;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #00d1d1;
+  border-radius: 4px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #00d1d1;
+}
+
+/* For Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #00d1d1 #2c2c2c;
+}
+
+.scroll-container {
+  overflow: auto; /* ensure it scrolls */
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #00d1d1 #2c2c2c; /* Firefox */
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 6px; /* Webkit */
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: #2c2c2c;
+  border-radius: 4px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #00d1d1 !important;
+  border-radius: 4px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #00d1d1 !important;
+}
+
+.leaflet-container {
+  z-index: 1 !important;
+}
+
+.leaflet-pane {
+  z-index: 1 !important;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 1 !important;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.35s ease;
+}
