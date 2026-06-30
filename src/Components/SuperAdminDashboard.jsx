@@ -237,7 +237,9 @@ const SuperAdminDashboard = () => {
             py-2
             rounded-md
             border border-[#19D3F3]
-            text-xs md:text-sm lg:text-base
+            text-sm
+            md:text-base
+            lg:text-base
             font-medium
             bg-[#0F6D8F]
             hover:bg-[#1384AA]
@@ -388,8 +390,9 @@ max-h-full
                       flex
                       items-center
                       justify-center
-                      text-[1.2vw]
+                      text-sm
                       font-semibold
+                      lg:text-[1.2vw]
                     "
                     >
                       {String(org.client_id).slice(-3)}
@@ -421,7 +424,7 @@ max-h-full
                       />
                     </span>
 
-                    <span className="text-xs md:text-sm">
+                    <span className="text-sm md:text-base">
                       {org.verified ? "Verified" : "Not Verified"}
                     </span>
 
@@ -474,13 +477,14 @@ max-h-full
       px-[0.7vw]
       py-[0.8vh]
       text-left
-      text-[0.9vw]
+      text-sm
+      lg:text-[0.9vw]
       text-white
       hover:bg-[#276C85]
       transition
     "
                         >
-                          <FaEye className="text-[0.8vw]" />
+                          <FaEye className="text-sm lg:text-[0.8vw]" />
                           <span>View Details</span>
                         </button>
                       </div>
@@ -491,7 +495,7 @@ max-h-full
                 {/* Metrics */}
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <p className="text-xs md:text-sm text-white/80">Machine</p>
+                    <p className="text-sm md:text-base text-white/80">Machine</p>
 
                     <p className="text-lg font-semibold">
                       {org.total_machines || 0}
@@ -499,7 +503,7 @@ max-h-full
                   </div>
 
                   <div>
-                    <p className="text-xs md:text-sm text-white/80">Online</p>
+                    <p className="text-sm md:text-base text-white/80">Online</p>
 
                     <p className="text-lg font-semibold">
                       {org.active_machines || 0}
@@ -507,7 +511,7 @@ max-h-full
                   </div>
 
                   <div>
-                    <p className="text-xs md:text-sm text-white/80">Alert</p>
+                    <p className="text-sm md:text-base text-white/80">Alert</p>
 
                     <p className="text-lg font-semibold">
                       {org.active_alerts || 0}
@@ -535,8 +539,8 @@ max-h-full
                     bg-[#0F6D8F]
                     border
                     border-[#19D3F3]
-                    text-xs
-                    md:text-sm
+                    text-sm
+                    md:text-base
                   "
                   >
                     View

@@ -246,9 +246,9 @@ function OrgnaisationPage() {
         items-center
         justify-center
         text-base
+        font-semibold
         lg:text-[1.2vw]
         bg-[#276C8580]
-        font-semibold
         shrink-0
       "
             >
@@ -264,7 +264,7 @@ function OrgnaisationPage() {
                 {organization?.organization_type}
               </p>
 
-              <p className="text-xs md:text-sm lg:text-[0.9vw] text-white/80">
+              <p className="text-sm md:text-base lg:text-[0.9vw] text-white/80">
                 <FaLocationDot className="inline mr-1 lg:mr-[0.3vw]" />
                 {organization?.address}
               </p>
@@ -304,7 +304,7 @@ function OrgnaisationPage() {
                     "linear-gradient(90deg, rgba(44,76,92,0.2) 0%, rgba(93,160,194,0.2) 100%)",
                 }}
               >
-                <span className="text-xs md:text-sm lg:text-[0.9vw]">
+                <span className="text-sm md:text-base lg:text-[0.9vw]">
                   {item.title}
                 </span>
 
@@ -386,11 +386,14 @@ function OrgnaisationPage() {
                   className="
         border
         border-[#DADADA]
-        rounded-[0.4vw]
-        p-[0.8vw]
+        rounded-lg
+        lg:rounded-[0.4vw]
+        p-3
+        lg:p-[0.8vw]
         flex
         flex-col
-        gap-[1vh]
+        gap-2
+        lg:gap-[1vh]
       "
                   style={{
                     background:
@@ -399,50 +402,55 @@ function OrgnaisationPage() {
                 >
                   {/* Top */}
                   <div className="flex justify-between">
-                    <div className="flex gap-[0.8vw]">
+                    <div className="flex gap-3 lg:gap-[0.8vw]">
                       <div
                         className="
-              w-[3vw]
-              h-[3vw]
+              w-11
+              h-11
+              lg:w-[3vw]
+              lg:h-[3vw]
               rounded-full
               border
               border-white
               flex
               items-center
               justify-center
-              text-[1.2vw]
+              text-sm
+              font-semibold
+              lg:text-[1.2vw]
+              shrink-0
             "
                       >
                         {String(machine.machine_id).slice(-3)}
                       </div>
 
                       <div>
-                        <h3 className="text-[1.3vw] font-semibold">
+                        <h3 className="text-base font-semibold lg:text-[1.3vw]">
                           {machine.machine_name}
                         </h3>
 
-                        <p className="text-[1vw] text-white/80">
+                        <p className="text-sm text-white/80 lg:text-[1vw]">
                           {machine.table_name}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-[0.5vw] relative">
+                    <div className="flex items-center gap-2 lg:gap-[0.5vw] relative">
                       <span className="relative flex items-center justify-center">
                         <span
-                          className={`absolute inline-flex h-[0.7vw] w-[0.7vw] rounded-full opacity-75 animate-ping ${
+                          className={`absolute inline-flex h-3 w-3 lg:h-[0.7vw] lg:w-[0.7vw] rounded-full opacity-75 animate-ping ${
                             machine.active ? "bg-green-400" : "bg-red-400"
                           }`}
                         />
 
                         <span
-                          className={`relative inline-flex h-[0.6vw] w-[0.6vw] rounded-full ${
+                          className={`relative inline-flex h-2.5 w-2.5 lg:h-[0.6vw] lg:w-[0.6vw] rounded-full ${
                             machine.active ? "bg-green-400" : "bg-red-400"
                           }`}
                         />
                       </span>
 
-                      <span className="text-[0.9vw]">
+                      <span className="text-sm lg:text-[0.9vw]">
                         {machine.active ? "Active" : "Inactive"}
                       </span>
 
@@ -457,23 +465,27 @@ function OrgnaisationPage() {
                           );
                         }}
                         className="
-      p-[0.2vw]
+      p-1.5
+      lg:p-[0.2vw]
       rounded-full
       hover:bg-white/10
       transition
     "
                       >
-                        <BsThreeDotsVertical className="text-white text-[1vw]" />
+                        <BsThreeDotsVertical className="text-white text-lg lg:text-[1vw]" />
                       </button>
 
                       {openMenu === machine.machine_id && (
                         <div
                           className="
         absolute
-        top-[2.5vw]
+        top-10
+        lg:top-[2.5vw]
         right-0
-        w-[10vw]
-        rounded-[0.4vw]
+        w-40
+        lg:w-[10vw]
+        rounded-lg
+        lg:rounded-[0.4vw]
         border
         border-[#387A92]
         overflow-hidden
@@ -499,7 +511,8 @@ function OrgnaisationPage() {
           flex
           items-center
           gap-[0.5vw]
-          text-[0.9vw]
+          text-base
+          lg:text-[0.9vw]
           hover:bg-[#276C85]
         "
                           >
@@ -523,7 +536,8 @@ function OrgnaisationPage() {
     flex
     items-center
     gap-[0.5vw]
-    text-[0.9vw]
+    text-base
+    lg:text-[0.9vw]
     hover:bg-[#276C85]
   "
                           >
@@ -550,7 +564,8 @@ function OrgnaisationPage() {
     flex
     items-center
     gap-[0.5vw]
-    text-[0.9vw]
+    text-base
+    lg:text-[0.9vw]
     text-red-400
     hover:bg-red-500/20
     transition-all
@@ -566,7 +581,7 @@ function OrgnaisationPage() {
 
                   {/* Footer */}
                   <div className="flex justify-between items-center">
-                    <span className="text-[0.8vw]">
+                    <span className="text-sm lg:text-[0.8vw]">
                       Last updated: {getTimeAgo(machine.created_at)}
                     </span>
 
@@ -575,18 +590,23 @@ function OrgnaisationPage() {
                       className="
     flex
     items-center
-    gap-[0.3vw]
-    px-[0.6vw]
-    py-[0.5vh]
-    rounded-[0.3vw]
+    gap-1
+    lg:gap-[0.3vw]
+    px-3
+    py-1.5
+    lg:px-[0.6vw]
+    lg:py-[0.5vh]
+    rounded-md
+    lg:rounded-[0.3vw]
     border
     border-[#19D3F3]
-    text-[0.9vw]
+    text-sm
+    lg:text-[0.9vw]
   "
                       style={buttonStyle}
                     >
                       View
-                      <FaArrowRightLong className="text-[0.8vw]" />
+                      <FaArrowRightLong className="text-sm lg:text-[0.8vw]" />
                     </button>
                   </div>
                 </div>

@@ -126,7 +126,7 @@ function DataVisualisationPage() {
     bg-[#276C85]
   "
             >
-              <span className="text-sm lg:text-[1vw] whitespace-nowrap">
+              <span className="text-base lg:text-[1vw] whitespace-nowrap">
                 Select Date:
               </span>
 
@@ -137,7 +137,7 @@ function DataVisualisationPage() {
                 }
                 includeDates={availableDates.map((date) => new Date(date))}
                 dateFormat="yyyy-MM-dd"
-                className="bg-transparent text-white outline-none border-none text-sm lg:text-[1vw] w-full sm:w-28 lg:w-[5.5vw]"
+                className="bg-transparent text-white outline-none border-none text-base lg:text-[1vw] w-full sm:w-28 lg:w-[5.5vw]"
                 disabled={loading}
               />
             </div>
@@ -158,7 +158,7 @@ function DataVisualisationPage() {
     py-2
     lg:px-[0.6vw]
     lg:py-[0.7vh]
-    text-sm
+    text-base
     lg:text-[1vw]
         text-white
         font-medium
@@ -209,7 +209,7 @@ function DataVisualisationPage() {
               flex-col
             "
           >
-            <h3 className="text-[1.1vw] font-semibold mb-[1vh]">
+            <h3 className="text-base font-semibold lg:text-[1.1vw] mb-2 lg:mb-[1vh]">
               Machine Location
             </h3>
 
@@ -267,7 +267,7 @@ function DataVisualisationPage() {
               "
             >
               <div className="flex items-center justify-between mb-[1vh]">
-                <h3 className="text-[1.1vw] font-semibold">
+                <h3 className="text-base font-semibold lg:text-[1.1vw]">
                   Current Consumption Per Minute
                 </h3>
 
@@ -283,7 +283,8 @@ function DataVisualisationPage() {
         px-[0.6vw]
         py-[0.4vw]
         rounded-[0.3vw]
-        text-[0.8vw]
+        text-sm
+        lg:text-[0.8vw]
         font-semibold
         cursor-pointer
         border
@@ -316,7 +317,7 @@ function DataVisualisationPage() {
         transition-all
       "
                   >
-                    <FaEye className="text-[1.2vw]" />
+                    <FaEye className="text-base lg:text-[1.2vw]" />
                   </button>
                 </div>
               </div>
@@ -343,7 +344,7 @@ function DataVisualisationPage() {
               "
             >
               <div className="flex items-center justify-between mb-[1vh]">
-                <h3 className="text-[1.1vw] font-semibold">
+                <h3 className="text-base font-semibold lg:text-[1.1vw]">
                   Power Peak And Production Count
                 </h3>
 
@@ -364,7 +365,7 @@ function DataVisualisationPage() {
         hover:bg-[#1385A8]
         transition-all"
                 >
-                  <FaEye className="text-[1.2vw]" />
+                  <FaEye className="text-base lg:text-[1.2vw]" />
                 </button>
               </div>
 
@@ -391,7 +392,7 @@ function DataVisualisationPage() {
             flex-col
           "
         >
-          <h3 className="text-[1.1vw] font-semibold mb-[1vh]">
+          <h3 className="text-base font-semibold lg:text-[1.1vw] mb-2 lg:mb-[1vh]">
             Hourly Power Consumption
           </h3>
 
@@ -428,7 +429,7 @@ function DataVisualisationPage() {
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-[1vh]">
-              <h2 className="text-[1.3vw] font-semibold text-white">
+              <h2 className="text-base font-semibold lg:text-[1.3vw] text-white">
                 Current Consumption Per Minute
               </h2>
 
@@ -474,7 +475,7 @@ function DataVisualisationPage() {
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-[1vh]">
-              <h2 className="text-[1.3vw] font-semibold text-white">
+              <h2 className="text-base font-semibold lg:text-[1.3vw] text-white">
                 Power Peak And Production Count
               </h2>
 

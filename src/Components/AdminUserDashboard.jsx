@@ -188,7 +188,7 @@ const AdminUserDashboard = () => {
                 "linear-gradient(90deg, rgba(44, 76, 92, 0.2) 0%, rgba(93, 160, 194, 0.2) 100%)",
             }}
           >
-            <span className="text-sm md:text-base lg:text-[1.4vw]">
+            <span className="text-base md:text-lg lg:text-[1.4vw]">
               Total Machines
             </span>
             <span className="text-xl md:text-2xl lg:text-[2vw] font-bold">
@@ -203,7 +203,7 @@ const AdminUserDashboard = () => {
                 "linear-gradient(90deg, rgba(44, 76, 92, 0.2) 0%, rgba(93, 160, 194, 0.2) 100%)",
             }}
           >
-            <span className="text-sm md:text-base lg:text-[1.4vw]">
+            <span className="text-base md:text-lg lg:text-[1.4vw]">
               Active Machines
             </span>
             <span className="text-xl md:text-2xl lg:text-[2vw] font-bold">
@@ -314,7 +314,7 @@ const AdminUserDashboard = () => {
                     className="w-10 h-10 lg:w-[3vw] lg:h-[3vw] shrink-0"
                   />
 
-                  <span className="text-sm md:text-base lg:text-[1.1vw] font-medium truncate">
+                  <span className="text-base font-medium lg:text-[1.1vw] truncate">
                     {card.machine_name}
                   </span>
                 </div>
@@ -395,7 +395,8 @@ const AdminUserDashboard = () => {
           flex
           items-center
           gap-[0.5vw]
-          text-[0.9vw]
+          text-base
+          lg:text-[0.9vw]
           hover:bg-[#276C85]
           transition
         "
@@ -450,7 +451,8 @@ const AdminUserDashboard = () => {
           flex
           items-center
           gap-[0.5vw]
-          text-[0.9vw]
+          text-base
+          lg:text-[0.9vw]
           text-red-400
           hover:bg-red-500/20
           transition
@@ -504,7 +506,7 @@ const AdminUserDashboard = () => {
                   }}
                 >
                   <th
-                    className="py-2 lg:py-[1vh] text-sm lg:text-[1.1vw] rounded-l-md lg:rounded-l-[0.2vw]"
+                    className="py-2 lg:py-[1vh] text-base lg:text-[1.1vw] rounded-l-md lg:rounded-l-[0.2vw]"
                     style={{
                       borderTop: "1px solid #387A92",
                       borderBottom: "1px solid #387A92",
@@ -514,7 +516,7 @@ const AdminUserDashboard = () => {
                   </th>
 
                   <th
-                    className="py-2 lg:py-[1vh] text-sm lg:text-[1.1vw] rounded-r-md lg:rounded-r-[0.2vw]"
+                    className="py-2 lg:py-[1vh] text-base lg:text-[1.1vw] rounded-r-md lg:rounded-r-[0.2vw]"
                     style={{
                       borderTop: "1px solid #387A92",
                       borderBottom: "1px solid #387A92",
@@ -548,7 +550,8 @@ const AdminUserDashboard = () => {
                     <td
                       className=" text-center
       py-[1vh]
-      text-[1vw]
+      text-base
+      lg:text-[1vw]
       font-semibold
       border-y
       border-l

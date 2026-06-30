@@ -140,7 +140,7 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
           "
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
           >
-            <FaBars className="text-[1.5vw]" />
+            <FaBars className="text-xl" />
           </button>
         </div>
 
@@ -153,9 +153,8 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
 
           font-bold
 
-          text-[14px]
-          sm:text-[16px]
-          md:text-[18px]
+          text-base
+          sm:text-lg
           lg:text-[1.5vw]
 
           whitespace-nowrap
@@ -188,7 +187,7 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
       transition
     "
             >
-              <FaBell className="text-[1.5vw]" />
+              <FaBell className="text-base xl:text-[1.5vw]" />
 
               {activeAlertCount > 0 && (
                 <span
@@ -335,12 +334,13 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
               gap-3
               p-3
               rounded-lg
-              text-[15px]
+              text-base
+              font-medium
               hover:bg-[#00D1D133]
               transition
             "
             >
-              <FaChevronLeft />
+              <FaChevronLeft className="text-lg shrink-0" />
               <span>Back</span>
             </button>
 
@@ -359,44 +359,46 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
 
               rounded-lg
 
-              text-[15px]
+              text-base
+              font-medium
 
               hover:bg-[#00D1D133]
 
               transition
             "
             >
-              <FaHome />
+              <FaHome className="text-lg shrink-0" />
               <span>Home</span>
             </button>
 
             {/* Notifications — admin only */}
             {role === "admin" && (
-            <button
-              onClick={() => {
-                handleNotificationClick();
-                setIsSidebarOpen(false);
-              }}
-              className="
+              <button
+                onClick={() => {
+                  handleNotificationClick();
+                  setIsSidebarOpen(false);
+                }}
+                className="
               flex
               items-center
               gap-3
               p-3
               rounded-lg
-              text-[15px]
+              text-base
+              font-medium
               hover:bg-[#00D1D133]
               transition
               w-full
             "
-            >
-              <FaBell />
-              <span>Notifications</span>
-              {activeAlertCount > 0 && (
-                <span className="ml-auto min-w-[20px] h-[20px] px-[6px] flex items-center justify-center rounded-full bg-[#FF4D4D] text-[11px] font-bold">
-                  {activeAlertCount}
-                </span>
-              )}
-            </button>
+              >
+                <FaBell className="text-lg shrink-0" />
+                <span>Notifications</span>
+                {activeAlertCount > 0 && (
+                  <span className="ml-auto min-w-[20px] h-[20px] px-[6px] flex items-center justify-center rounded-full bg-[#FF4D4D] text-[11px] font-bold">
+                    {activeAlertCount}
+                  </span>
+                )}
+              </button>
             )}
 
             {/* Settings */}
@@ -410,14 +412,15 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
 
               rounded-lg
 
-              text-[15px]
+              text-base
+              font-medium
 
               hover:bg-[#00D1D133]
 
               transition
             "
             >
-              <FaCog />
+              <FaCog className="text-lg shrink-0" />
               <span>Settings</span>
             </button>
 
@@ -436,14 +439,15 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
 
               rounded-lg
 
-              text-[15px]
+              text-base
+              font-medium
 
               hover:bg-[#00D1D133]
 
               transition
             "
             >
-              <IoMdLogOut />
+              <IoMdLogOut className="text-lg shrink-0" />
               <span>Logout</span>
             </button>
           </div>
@@ -745,7 +749,8 @@ export default NavbarPage;
 
 //               rounded-lg
 
-//               text-[15px]
+//               text-base
+// font-medium
 
 //               hover:bg-[#00D1D133]
 
@@ -767,7 +772,8 @@ export default NavbarPage;
 
 //               rounded-lg
 
-//               text-[15px]
+//               // text-base
+
 
 //               hover:bg-[#00D1D133]
 
@@ -793,7 +799,8 @@ export default NavbarPage;
 
 //               rounded-lg
 
-//               text-[15px]
+//               text-base
+// font - medium;
 
 //               hover:bg-[#00D1D133]
 

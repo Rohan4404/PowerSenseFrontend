@@ -81,6 +81,12 @@ html {
   z-index: 9999 !important;
 }
 
+@media (max-width: 1023px) {
+  .react-datepicker-wrapper input {
+    font-size: 1rem !important;
+  }
+}
+
 @keyframes slideIn {
   from {
     transform: translateX(120%);

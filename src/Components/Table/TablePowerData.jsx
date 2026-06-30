@@ -211,7 +211,8 @@ function TablePowerData({ tableName, selectedDate }) {
                 className="
                 w-[20%]
                 py-[1vh]
-                text-[1vw]
+                text-sm
+                lg:text-[1vw]
                 font-semibold
                 rounded-l-[0.25vw]
                 border-y
@@ -226,7 +227,8 @@ function TablePowerData({ tableName, selectedDate }) {
                 className="
                 w-[20%]
                 py-[1vh]
-                text-[1vw]
+                text-sm
+                lg:text-[1vw]
                 font-semibold
                 border-y
                 border-[#387A92]
@@ -239,7 +241,8 @@ function TablePowerData({ tableName, selectedDate }) {
                 className="
                 w-[20%]
                 py-[1vh]
-                text-[1vw]
+                text-sm
+                lg:text-[1vw]
                 font-semibold
                 border-y
                 border-[#387A92]
@@ -252,7 +255,8 @@ function TablePowerData({ tableName, selectedDate }) {
                 className="
                 w-[20%]
                 py-[1vh]
-                text-[1vw]
+                text-sm
+                lg:text-[1vw]
                 font-semibold
                 border-y
                 border-[#387A92]
@@ -265,7 +269,8 @@ function TablePowerData({ tableName, selectedDate }) {
                 className="
                 w-[20%]
                 py-[1vh]
-                text-[1vw]
+                text-sm
+                lg:text-[1vw]
                 font-semibold
                 rounded-r-[0.25vw]
                 border-y
@@ -297,7 +302,8 @@ function TablePowerData({ tableName, selectedDate }) {
                   className="
                   w-[20%]
                   py-[1vh]
-                  text-[0.9vw]
+                  text-sm
+                  lg:text-[0.9vw]
                   font-medium
                   border-y
                   border-l
@@ -312,7 +318,8 @@ function TablePowerData({ tableName, selectedDate }) {
                   className="
   w-[20%]
   py-[1vh]
-  text-[0.9vw]
+  text-sm
+  lg:text-[0.9vw]
   border-y
   border-[#387A92]
   "
@@ -324,7 +331,8 @@ function TablePowerData({ tableName, selectedDate }) {
                   className="
   w-[20%]
   py-[1vh]
-  text-[0.9vw]
+  text-sm
+  lg:text-[0.9vw]
   border-y
   border-[#387A92]
   "
@@ -336,7 +344,8 @@ function TablePowerData({ tableName, selectedDate }) {
                   className="
                   w-[20%]
                   py-[1vh]
-                  text-[0.9vw]
+                  text-sm
+                  lg:text-[0.9vw]
                   border-y
                   border-[#387A92]
                 "
@@ -348,7 +357,8 @@ function TablePowerData({ tableName, selectedDate }) {
                   className="
                   w-[20%]
                   py-[1vh]
-                  text-[0.9vw]
+                  text-sm
+                  lg:text-[0.9vw]
                   border-y
                   border-r
                   border-[#387A92]
