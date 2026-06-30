@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useSensorSocket } from "../../socket/useSensorSocket";
+import LoadingSpinner from "../common/LoadingSpinner";
 
 function TablePowerData({ tableName, selectedDate }) {
   const [tableData, setTableData] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const { rawData, alerts } = useSensorSocket(tableName, selectedDate);
+  const { rawData, alerts, isLoading: socketLoading } = useSensorSocket(tableName, selectedDate);
 
   // old logic
   // const fetchTableData = async () => {
@@ -176,10 +177,10 @@ function TablePowerData({ tableName, selectedDate }) {
     border: "1px solid #387A92",
   };
 
-  if (loading && rawData.length === 0) {
+  if ((loading || socketLoading) && rawData.length === 0) {
     return (
-      <div className="h-full flex items-center justify-center text-white">
-        Loading...
+      <div className="h-full flex items-center justify-center">
+        <LoadingSpinner size="md" message="Loading table data..." />
       </div>
     );
   }

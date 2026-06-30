@@ -9,7 +9,7 @@
 // export const apiURL3 = "http://103.204.95.215:7065/api/client";
 
 // const BASE_URL = "http://103.204.95.215:7065";
-export const BASE_URL = "http://localhost:7065";
+export const BASE_URL = "http://192.168.35.108:7065";
 
 export const apiURL = `${BASE_URL}/api/user`;
 export const apiURL1 = `${BASE_URL}/api/user`;

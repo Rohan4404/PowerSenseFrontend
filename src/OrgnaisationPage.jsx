@@ -15,12 +15,15 @@ import DeleteMachineModal from "./Components/DeleteMachinePopup";
 import { apiURL2 } from "./api/Client";
 import DeleteMachineConfirmModal from "./Components/common/DeleteMachineConfirmModal";
 import MachineStatusConfirmModal from "./Components/common/MachineStatusConfirmModal";
+import PageContentSkeleton from "./Components/common/LoadingSkeleton";
+
 function OrgnaisationPage() {
   const { clientId } = useParams();
   const [openMenu, setOpenMenu] = useState(null);
   const navigate = useNavigate();
   const [organization, setOrganization] = useState(null);
   const [machines, setMachines] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [isAddMachineModalOpen, setIsAddMachineModalOpen] = useState(false);
   const [deleteMachine, setDeleteMachine] = useState(null);
@@ -34,6 +37,7 @@ function OrgnaisationPage() {
   }, [apiCall]);
 
   const fetchOrganization = async () => {
+    setLoading(true);
     try {
       const response = await getClientById(clientId);
 
@@ -43,6 +47,8 @@ function OrgnaisationPage() {
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -174,84 +180,99 @@ function OrgnaisationPage() {
         min-h-0
         flex
         flex-col
-        px-[4.5vw]
-        py-[2vh]
-        gap-[2vh]
+        px-4
+        md:px-6
+        lg:px-[4.5vw]
+        py-4
+        lg:py-[2vh]
+        gap-4
+        lg:gap-[2vh]
+        overflow-y-auto
+        lg:overflow-hidden
       "
       >
-        {/* Top Section */}
         {/* Top Header */}
-        <div className="flex items-center justify-between">
-          <h1 className="text-[1.3vw] font-semibold">Organization</h1>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
+          <h1 className="text-lg md:text-xl lg:text-[1.3vw] font-semibold">
+            Organization
+          </h1>
 
           <button
             onClick={() => setIsAddMachineModalOpen(true)}
             className="
       flex
       items-center
-
+      justify-center
       border
       border-[#10C2BD]
-
-      rounded-[0.3vw]
-
-    px-[0.6vw]
-    py-[0.7vh]
-    text-[1vw]
+      rounded-md
+      lg:rounded-[0.3vw]
+      px-3
+      py-2
+      lg:px-[0.6vw]
+      lg:py-[0.7vh]
+      text-sm
+      lg:text-[1vw]
       text-white
       font-medium
-
       hover:opacity-90
       transition-all
     "
             style={buttonStyle}
           >
             <FaPlus />
-            <span className="ml-[0.5vw]">Add Machine</span>
+            <span className="ml-2 lg:ml-[0.5vw]">Add Machine</span>
           </button>
         </div>
 
+        {loading ? (
+          <PageContentSkeleton variant="org" />
+        ) : (
+          <>
         {/* Organization Info + Stats */}
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 shrink-0">
           {/* Organization Info */}
-          <div className="flex items-center gap-[1vw]">
+          <div className="flex items-center gap-3 lg:gap-[1vw]">
             <div
               className="
-        w-[3vw]
-        h-[3vw]
+        w-12
+        h-12
+        lg:w-[3vw]
+        lg:h-[3vw]
         rounded-full
         border
         border-white
         flex
         items-center
         justify-center
-         text-[1.2vw]
+        text-base
+        lg:text-[1.2vw]
         bg-[#276C8580]
         font-semibold
+        shrink-0
       "
             >
               {organization?.client_id}
             </div>
 
             <div>
-              <h3 className="text-[1.5vw] font-semibold">
+              <h3 className="text-lg md:text-xl lg:text-[1.5vw] font-semibold">
                 {organization?.organization_name}
               </h3>
 
-              <p className="text-[1vw] text-white/90">
-                {" "}
+              <p className="text-sm lg:text-[1vw] text-white/90">
                 {organization?.organization_type}
               </p>
 
-              <p className="text-[0.9vw] text-white/80">
-                <FaLocationDot className="inline mr-[0.3vw]" />
+              <p className="text-xs md:text-sm lg:text-[0.9vw] text-white/80">
+                <FaLocationDot className="inline mr-1 lg:mr-[0.3vw]" />
                 {organization?.address}
               </p>
             </div>
           </div>
 
           {/* Stats */}
-          <div className="flex gap-[2.5vw]">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:flex lg:gap-[2.5vw]">
             {[
               {
                 title: "Machine",
@@ -269,9 +290,11 @@ function OrgnaisationPage() {
               <div
                 key={item.title}
                 className="
-          w-[10vw]
-          rounded-[0.4vw]
-          py-[1vh]
+          rounded-lg
+          lg:w-[10vw]
+          lg:rounded-[0.4vw]
+          py-3
+          lg:py-[1vh]
           flex
           flex-col
           items-center
@@ -281,9 +304,13 @@ function OrgnaisationPage() {
                     "linear-gradient(90deg, rgba(44,76,92,0.2) 0%, rgba(93,160,194,0.2) 100%)",
                 }}
               >
-                <span className="text-[0.9vw]">{item.title}</span>
+                <span className="text-xs md:text-sm lg:text-[0.9vw]">
+                  {item.title}
+                </span>
 
-                <span className="text-[1.5vw] font-bold">{item.value}</span>
+                <span className="text-lg md:text-xl lg:text-[1.5vw] font-bold">
+                  {item.value}
+                </span>
               </div>
             ))}
           </div>
@@ -293,31 +320,42 @@ function OrgnaisationPage() {
         <div
           className="
           flex-1
-          min-h-0
+          min-h-[300px]
+          lg:min-h-0
           bg-[#132D3A80]
-          rounded-[0.6vw]
-          p-[2vh]
+          rounded-xl
+          lg:rounded-[0.6vw]
+          p-4
+          lg:p-[2vh]
           flex
           flex-col
         "
         >
           {/* Header */}
-          <div className="flex justify-between items-center mb-[1vh]">
-            <h2 className="text-[1.3vw] font-semibold">Machine Details</h2>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-3 lg:mb-[1vh] shrink-0">
+            <h2 className="text-base md:text-lg lg:text-[1.3vw] font-semibold">
+              Machine Details
+            </h2>
 
             <input
               placeholder="Search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="
-    w-[9vw]
-    px-[0.8vw]
-    py-[0.8vh]
-    rounded-[0.4vw]
+    w-full
+    sm:w-48
+    lg:w-[9vw]
+    px-3
+    py-2
+    lg:px-[0.8vw]
+    lg:py-[0.8vh]
+    rounded-md
+    lg:rounded-[0.4vw]
     bg-transparent
     border
     border-[#19D3F3]
-    text-[0.8vw]
+    text-sm
+    lg:text-[0.8vw]
     outline-none
   "
             />
@@ -331,9 +369,13 @@ function OrgnaisationPage() {
              max-h-full
             overflow-y-auto
             grid
-            grid-cols-3
-            gap-[0.8vw]
-            pr-[0.3vw]
+            grid-cols-1
+            sm:grid-cols-2
+            lg:grid-cols-3
+            gap-3
+            lg:gap-[0.8vw]
+            pr-1
+            lg:pr-[0.3vw]
             content-start
           "
           >
@@ -550,12 +592,16 @@ function OrgnaisationPage() {
                 </div>
               ))
             ) : (
-              <div className="col-span-3 flex justify-center items-center h-[20vh]">
-                <p className="text-[1vw] text-white/70">No machines found</p>
+              <div className="col-span-full flex justify-center items-center h-[20vh]">
+                <p className="text-sm lg:text-[1vw] text-white/70">
+                  No machines found
+                </p>
               </div>
             )}
           </div>
         </div>
+          </>
+        )}
       </div>
       {isAddMachineModalOpen && (
         <AddMachineModal

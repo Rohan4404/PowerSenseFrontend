@@ -94,6 +94,7 @@ export const useSensorSocket = (tableName, selectedDate, clientId) => {
   const pageRef = useRef(1);
 
   const [connected, setConnected] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [graphData, setGraphData] = useState([]);
   const [rawData, setRawData] = useState([]);
@@ -142,9 +143,14 @@ export const useSensorSocket = (tableName, selectedDate, clientId) => {
   useEffect(() => {
     if (!tableName && !clientId) return;
 
+    setGraphData([]);
+    setRawData([]);
+    setIsLoading(!!tableName);
+
     const loadHistory = async () => {
       if (!tableName) return;
 
+      setIsLoading(true);
       try {
         const response = await getSensorData(tableName, selectedDate);
 
@@ -169,6 +175,8 @@ export const useSensorSocket = (tableName, selectedDate, clientId) => {
         );
       } catch (err) {
         console.error(err);
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -258,6 +266,7 @@ export const useSensorSocket = (tableName, selectedDate, clientId) => {
 
   return {
     connected,
+    isLoading,
     graphData,
     rawData,
     alerts,

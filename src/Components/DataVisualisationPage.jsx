@@ -14,6 +14,7 @@ import { useParams } from "react-router-dom";
 import { getAvailableDates } from "../api/Service";
 import UpdateThresholdModal from "./common/UpdateThresholdModal";
 import DownloadReport from "./utils/DownloadReport";
+import LoadingSpinner from "./common/LoadingSpinner";
 
 function DataVisualisationPage() {
   const [showThresholdModal, setShowThresholdModal] = useState(false);
@@ -94,30 +95,40 @@ function DataVisualisationPage() {
     <div className="h-screen bg-[#060D1A] text-white flex flex-col overflow-hidden">
       <NavbarPage />
 
-      <div className="flex-1 p-[1vw] px-[4.5vw] flex flex-col gap-[0.5vw] overflow-hidden">
+      <div className="flex-1 p-4 lg:p-[1vw] px-4 md:px-6 lg:px-[4.5vw] flex flex-col gap-3 lg:gap-[0.5vw] overflow-y-auto lg:overflow-hidden">
         {/* Machine Title */}
         {/* Header */}
-        <div className="flex items-center justify-between shrink-0">
-          <h2 className="text-[1.3vw] font-semibold">
-            {sensorData?.machine_name}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
+          <h2 className="text-lg md:text-xl lg:text-[1.3vw] font-semibold">
+            {loading ? (
+              <span className="inline-block w-40 h-6 bg-white/10 rounded animate-pulse" />
+            ) : (
+              sensorData?.machine_name || "Machine"
+            )}
           </h2>
 
-          <div className="flex items-center gap-[0.5vw]">
+          <div className="flex flex-col xs:flex-row sm:flex-row items-stretch sm:items-center gap-2 lg:gap-[0.5vw]">
             {/* Date Picker */}
             <div
               className="
     flex
     items-center
-    gap-[0.5vw]
-    px-[0.6vw]
-    py-[0.7vh]
-    rounded-[0.25vw]
+    gap-2
+    lg:gap-[0.5vw]
+    px-3
+    py-2
+    lg:px-[0.6vw]
+    lg:py-[0.7vh]
+    rounded-md
+    lg:rounded-[0.25vw]
     border
     border-[#19D3F3]
     bg-[#276C85]
   "
             >
-              <span className="text-[1vw]">Select Date:</span>
+              <span className="text-sm lg:text-[1vw] whitespace-nowrap">
+                Select Date:
+              </span>
 
               <DatePicker
                 selected={selectedDate ? new Date(selectedDate) : null}
@@ -126,7 +137,8 @@ function DataVisualisationPage() {
                 }
                 includeDates={availableDates.map((date) => new Date(date))}
                 dateFormat="yyyy-MM-dd"
-                className="bg-transparent text-white outline-none border-none text-[1vw] w-[5.5vw]"
+                className="bg-transparent text-white outline-none border-none text-sm lg:text-[1vw] w-full sm:w-28 lg:w-[5.5vw]"
+                disabled={loading}
               />
             </div>
 
@@ -135,13 +147,19 @@ function DataVisualisationPage() {
               className="
         flex
         items-center
-        gap-[0.3vw]
+        justify-center
+        gap-2
+        lg:gap-[0.3vw]
         border
         border-[#10C2BD]
-        rounded-[0.3vw]
-         px-[0.6vw]
-    py-[0.7vh]
-    text-[1vw]
+        rounded-md
+        lg:rounded-[0.3vw]
+         px-3
+    py-2
+    lg:px-[0.6vw]
+    lg:py-[0.7vh]
+    text-sm
+    lg:text-[1vw]
         text-white
         font-medium
         hover:opacity-90
@@ -152,6 +170,7 @@ function DataVisualisationPage() {
                   "linear-gradient(360deg, #276C85 100%, #10C2BD 100%), linear-gradient(90deg, #205B78, #205B78)",
               }}
               onClick={() => setShowDownloadModal(true)}
+              disabled={loading}
             >
               <FaDownload />
               Export Report
@@ -196,18 +215,30 @@ function DataVisualisationPage() {
 
             <div
               className="
+                relative
                 flex-1
-                rounded-[0.3vw]
+                min-h-[220px]
+                lg:min-h-0
+                w-full
+                rounded-md
+                lg:rounded-[0.3vw]
                 border border-[#2D4E61]
                 bg-[#0D1E29]
+                overflow-hidden
               "
             >
               {loading ? (
-                <p className="text-white/70">Loading Map...</p>
-              ) : sensorData?.lat && sensorData?.lon ? (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <LoadingSpinner size="md" message="Loading map..." />
+                </div>
+              ) : sensorData?.lat != null && sensorData?.lon != null ? (
                 <MachineLocation lat={sensorData.lat} lon={sensorData.lon} />
               ) : (
-                <p className="text-white/70">Location Data Not Available</p>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <p className="text-white/70 text-sm lg:text-base">
+                    Location Data Not Available
+                  </p>
+                </div>
               )}
             </div>
           </div>
@@ -290,13 +321,7 @@ function DataVisualisationPage() {
                 </div>
               </div>
 
-              <div
-                className="
-                  flex-1
-                
-              
-                "
-              >
+              <div className="flex-1 min-h-0 overflow-hidden w-full">
                 <CurrentGraph
                   selectedDate={selectedDate}
                   tableName={sensorData?.table_name}
@@ -343,12 +368,7 @@ function DataVisualisationPage() {
                 </button>
               </div>
 
-              <div
-                className="
-                  flex-1
-                
-                "
-              >
+              <div className="flex-1 min-h-0 overflow-hidden w-full">
                 <PeakPowerGraph
                   selectedDate={selectedDate}
                   tableName={sensorData?.table_name}

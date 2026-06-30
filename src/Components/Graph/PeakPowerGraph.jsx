@@ -2,14 +2,17 @@ import React, { useEffect, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import { useSensorSocket } from "../../socket/useSensorSocket";
+import LoadingSpinner from "../common/LoadingSpinner";
 
 function PeakPowerGraph({ tableName, selectedDate }) {
   const [chartData, setChartData] = useState([]);
   const [productionData, setProductionData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { rawData } = useSensorSocket(tableName, selectedDate);
+  const { rawData, isLoading: socketLoading } = useSensorSocket(tableName, selectedDate);
 
   useEffect(() => {
+    if (socketLoading) return;
+
     if (!rawData?.length) {
       setChartData([]);
       setProductionData([]);
@@ -66,10 +69,10 @@ function PeakPowerGraph({ tableName, selectedDate }) {
     setProductionData(productionCountData);
     setLoading(false);
   }, [rawData]);
-  if (loading && rawData.length === 0) {
+  if ((loading || socketLoading) && rawData.length === 0) {
     return (
-      <div className="w-full h-full flex items-center justify-center text-white">
-        Loading...
+      <div className="w-full h-full flex items-center justify-center">
+        <LoadingSpinner size="md" message="Loading peak power data..." />
       </div>
     );
   }
@@ -162,6 +165,7 @@ function PeakPowerGraph({ tableName, selectedDate }) {
     ],
 
     tooltip: {
+      outside: true,
       shared: true,
       useHTML: true,
       backgroundColor: "#111827",

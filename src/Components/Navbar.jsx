@@ -164,8 +164,8 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
           Power Sense
         </div>
 
-        {/* Right Side */}
-        <div className="z-10 flex items-center gap-[0.8vw]">
+        {/* Right Side — desktop only; mobile uses sidebar */}
+        <div className="z-10 hidden lg:flex items-center gap-[0.8vw]">
           {role === "admin" && (
             <button
               onClick={handleNotificationClick}
@@ -323,6 +323,27 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
               ×
             </button>
 
+            {/* Back — mobile */}
+            <button
+              onClick={() => {
+                handleBack();
+                setIsSidebarOpen(false);
+              }}
+              className="
+              flex
+              items-center
+              gap-3
+              p-3
+              rounded-lg
+              text-[15px]
+              hover:bg-[#00D1D133]
+              transition
+            "
+            >
+              <FaChevronLeft />
+              <span>Back</span>
+            </button>
+
             {/* Home */}
             <button
               onClick={() => {
@@ -349,7 +370,8 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
               <span>Home</span>
             </button>
 
-            {/* Notifications */}
+            {/* Notifications — admin only */}
+            {role === "admin" && (
             <button
               onClick={() => {
                 handleNotificationClick();
@@ -359,26 +381,23 @@ const NavbarPage = ({ selectedDate, setSelectedDate }) => {
               flex
               items-center
               gap-3
-
               p-3
-
               rounded-lg
-
               text-[15px]
-
               hover:bg-[#00D1D133]
-
               transition
+              w-full
             "
             >
               <FaBell />
-              {/* <span>Notifications</span> */}
-              {/* {activeAlertCount > 0 && (
+              <span>Notifications</span>
+              {activeAlertCount > 0 && (
                 <span className="ml-auto min-w-[20px] h-[20px] px-[6px] flex items-center justify-center rounded-full bg-[#FF4D4D] text-[11px] font-bold">
                   {activeAlertCount}
                 </span>
-              )} */}
+              )}
             </button>
+            )}
 
             {/* Settings */}
             <button

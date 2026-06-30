@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
+import LoadingSpinner from "../common/LoadingSpinner";
 import { X } from "lucide-react";
 
 Highcharts.setOptions({
@@ -318,13 +319,8 @@ const CurrentGraphModal = ({
           style={{ height: window.innerWidth < 640 ? "50vh" : "70vh" }}
         >
           {isLoading || localLoading ? (
-            <div className="absolute inset-0 flex items-center justify-center text-white">
-              <div className="flex flex-col items-center">
-                <div className="w-12 h-12 border-4 border-white rounded-full sm:w-16 sm:h-16 border-t-transparent animate-spin"></div>
-                <span className="mt-4 text-sm font-semibold text-white sm:text-base">
-                  Data is loading...
-                </span>
-              </div>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <LoadingSpinner size="lg" message="Data is loading..." />
             </div>
           ) : filteredData.length === 0 ? (
             <div className="absolute inset-0 flex items-center justify-center text-sm text-white sm:text-base">

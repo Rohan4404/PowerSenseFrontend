@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import NavbarPage from "./Navbar";
 import { getOnboardClient } from "../api/Service";
+import LoadingSpinner from "./common/LoadingSpinner";
 
 function ShowAllClientData() {
   const [clients, setClients] = useState([]);
@@ -34,10 +35,10 @@ function ShowAllClientData() {
   }, []);
 
   return (
-    <div>
+    <div className="min-h-screen bg-[#060D1A] text-white">
       <NavbarPage />
 
-      <div className="mt-4 max-w-7xl mx-auto bg-[#D9D9D91A] rounded-xl p-4">
+      <div className="mt-4 max-w-7xl mx-auto bg-[#D9D9D91A] rounded-xl p-4 mx-4">
         <h2 className="mb-4 text-xl font-semibold text-white">
           List of Clients
         </h2>
@@ -71,8 +72,11 @@ function ShowAllClientData() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="9" className="px-4 py-3 text-center">
-                    Loading...
+                  <td colSpan="9" className="px-4 py-8">
+                    <LoadingSpinner
+                      message="Loading clients..."
+                      className="py-4"
+                    />
                   </td>
                 </tr>
               ) : clients.length === 0 ? (

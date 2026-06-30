@@ -5,6 +5,8 @@ import { getAllClients } from "../api/Service";
 import { FaLocationDot } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { FaPhoneAlt, FaBuilding } from "react-icons/fa";
+import LoadingSpinner from "./common/LoadingSpinner";
+import { StatsSkeletonGrid } from "./common/LoadingSkeleton";
 
 function OrganizationDetails() {
   const { clientId } = useParams();
@@ -32,8 +34,16 @@ function OrganizationDetails() {
 
   if (loading) {
     return (
-      <div className="h-screen bg-[#060D1A] flex items-center justify-center text-white">
-        Loading...
+      <div className="h-screen bg-[#060D1A] text-white flex flex-col overflow-hidden">
+        <NavbarPage />
+        <div className="flex-1 flex flex-col gap-4 px-4 md:px-6 lg:px-[4.5vw] py-4 lg:py-[1vw]">
+          <StatsSkeletonGrid count={3} />
+          <LoadingSpinner
+            size="lg"
+            message="Loading organization details..."
+            fullScreen
+          />
+        </div>
       </div>
     );
   }
@@ -46,14 +56,19 @@ function OrganizationDetails() {
         className="
         flex-1
         min-h-0
-        px-[4.5vw]
-        py-[1vw]
+        px-4
+        md:px-6
+        lg:px-[4.5vw]
+        py-4
+        lg:py-[1vw]
 
         flex
         flex-col
-        gap-[0.8vh]
+        gap-3
+        lg:gap-[0.8vh]
 
-        overflow-hidden
+        overflow-y-auto
+        lg:overflow-hidden
       "
       >
         {/* Header */}
@@ -133,8 +148,10 @@ function OrganizationDetails() {
           className="
           shrink-0
           grid
-          grid-cols-3
-          gap-[0.5vw]
+          grid-cols-1
+          sm:grid-cols-3
+          gap-3
+          lg:gap-[0.5vw]
         "
         >
           {[
@@ -179,7 +196,10 @@ function OrganizationDetails() {
           flex-1
           min-h-0
           flex
-          gap-[0.4vw]
+          flex-col
+          lg:flex-row
+          gap-3
+          lg:gap-[0.4vw]
         "
         >
           {/* Organization Info */}

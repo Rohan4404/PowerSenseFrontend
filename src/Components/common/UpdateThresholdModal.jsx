@@ -94,17 +94,24 @@ const UpdateThresholdModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
       <div
         className="
           relative
-          w-[32vw]
-          min-w-[600px]
-          rounded-[0.6vw]
+          w-full
+          max-w-[600px]
+          lg:w-[32vw]
+          lg:min-w-[600px]
+          max-h-[90vh]
+          overflow-y-auto
+          rounded-xl
+          lg:rounded-[0.6vw]
           border
           border-[#A7B7C0]
-          px-[1vw]
-          py-[1vh]
+          px-4
+          py-5
+          lg:px-[1vw]
+          lg:py-[1vh]
         "
         style={{
           background: "linear-gradient(180deg, #2C4C5C 21.63%, #172932 77.88%)",
@@ -114,22 +121,28 @@ const UpdateThresholdModal = ({
           onClick={onClose}
           className="
             absolute
-            right-[0.8vw]
-            top-[0.8vw]
+            right-3
+            top-3
+            lg:right-[0.8vw]
+            lg:top-[0.8vw]
             text-white
-            text-[1.2vw]
+            text-xl
+            lg:text-[1.2vw]
             hover:text-red-400
           "
         >
           <IoClose />
         </button>
 
-        <h2 className="text-[1.4vw] font-bold text-white mb-[2vh]">
+        <h2 className="text-lg md:text-xl lg:text-[1.4vw] font-bold text-white mb-4 lg:mb-[2vh] pr-8">
           Update Threshold
         </h2>
 
         {/* Min Threshold */}
-        <div className="mb-[2vh]">
+        <div className="mb-4 lg:mb-[2vh]">
+          <label className="block text-sm lg:text-[0.9vw] text-white/80 mb-1.5 lg:mb-[0.5vh]">
+            Min Threshold
+          </label>
           <input
             type="number"
             name="minThreshold"
@@ -138,28 +151,35 @@ const UpdateThresholdModal = ({
             placeholder="Enter Min Threshold"
             className="
               w-full
-              h-[5.5vh]
-              px-[0.8vw]
-              rounded-[0.4vw]
+              h-11
+              lg:h-[5.5vh]
+              px-3
+              lg:px-[0.8vw]
+              rounded-lg
+              lg:rounded-[0.4vw]
               border
               border-[#D4DCE0]
               bg-transparent
               text-white
-              text-[0.9vw]
+              text-sm
+              lg:text-[0.9vw]
               placeholder:text-[#BFC8CC]
               focus:outline-none
             "
           />
 
           {errors.minThreshold && (
-            <p className="text-red-400 text-[0.7vw] mt-[0.5vh]">
+            <p className="text-red-400 text-xs lg:text-[0.7vw] mt-1 lg:mt-[0.5vh]">
               {errors.minThreshold}
             </p>
           )}
         </div>
 
         {/* Max Threshold */}
-        <div className="mb-[2vh]">
+        <div className="mb-4 lg:mb-[2vh]">
+          <label className="block text-sm lg:text-[0.9vw] text-white/80 mb-1.5 lg:mb-[0.5vh]">
+            Max Threshold
+          </label>
           <input
             type="number"
             name="maxThreshold"
@@ -168,36 +188,44 @@ const UpdateThresholdModal = ({
             placeholder="Enter Max Threshold"
             className="
               w-full
-              h-[5.5vh]
-              px-[0.8vw]
-              rounded-[0.4vw]
+              h-11
+              lg:h-[5.5vh]
+              px-3
+              lg:px-[0.8vw]
+              rounded-lg
+              lg:rounded-[0.4vw]
               border
               border-[#D4DCE0]
               bg-transparent
               text-white
-              text-[0.9vw]
+              text-sm
+              lg:text-[0.9vw]
               placeholder:text-[#BFC8CC]
               focus:outline-none
             "
           />
 
           {errors.maxThreshold && (
-            <p className="text-red-400 text-[0.7vw] mt-[0.5vh]">
+            <p className="text-red-400 text-xs lg:text-[0.7vw] mt-1 lg:mt-[0.5vh]">
               {errors.maxThreshold}
             </p>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-[0.8vw] mt-[3vh]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-[0.8vw] mt-4 lg:mt-[3vh]">
           <button
             type="button"
             onClick={onClose}
             className="
-              h-[5vh]
-              rounded-[0.3vw]
+              h-11
+              lg:h-[5vh]
+              rounded-lg
+              lg:rounded-[0.3vw]
               border
               border-[#10C2BD]
               text-white
+              text-sm
+              lg:text-base
               font-semibold
             "
             style={buttonStyle}
@@ -210,11 +238,15 @@ const UpdateThresholdModal = ({
             onClick={handleSubmit}
             disabled={isSubmitting}
             className="
-              h-[5vh]
-              rounded-[0.3vw]
+              h-11
+              lg:h-[5vh]
+              rounded-lg
+              lg:rounded-[0.3vw]
               border
               border-[#10C2BD]
               text-white
+              text-sm
+              lg:text-base
               font-semibold
               disabled:opacity-50
             "

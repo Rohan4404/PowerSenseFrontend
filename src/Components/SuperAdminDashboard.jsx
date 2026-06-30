@@ -8,12 +8,14 @@ import machineicon from "../assets/MachineIcon.png";
 import { useNavigate } from "react-router-dom";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { FaEye } from "react-icons/fa";
+import { OrgCardSkeleton, StatsSkeletonGrid } from "./common/LoadingSkeleton";
 
 const SuperAdminDashboard = () => {
   const [clients, setClients] = useState([]);
   const [openMenu, setOpenMenu] = useState(null);
   const navigate = useNavigate();
   const [showOnboardModal, setShowOnboardModal] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
     total_clients: 0,
     total_machines: 0,
@@ -23,13 +25,18 @@ const SuperAdminDashboard = () => {
 
   useEffect(() => {
     const fetchClients = async () => {
-      const response = await getOnboardClient();
+      setLoading(true);
+      try {
+        const response = await getOnboardClient();
 
-      console.log("resposne is ", response);
-
-      if (response?.data) {
-        setClients(response.data);
-        setStats(response.stats || {});
+        if (response?.data) {
+          setClients(response.data);
+          setStats(response.stats || {});
+        }
+      } catch (error) {
+        console.error("Failed to fetch clients:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -243,6 +250,9 @@ const SuperAdminDashboard = () => {
         </div>
 
         {/* Statistics */}
+        {loading ? (
+          <StatsSkeletonGrid count={3} />
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 shrink-0">
           <div
             className="rounded-lg px-4 py-3 flex items-center justify-between"
@@ -292,6 +302,7 @@ const SuperAdminDashboard = () => {
             </span>
           </div>
         </div>
+        )}
 
         {/* Organization Section */}
         <div className="flex-1 min-h-0 rounded-xl bg-[#132D3A80] p-[2vh] flex flex-col overflow-hidden">
@@ -306,8 +317,10 @@ const SuperAdminDashboard = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="
-              w-[9vw]
-              md:w-[9vw]
+              w-full
+              sm:w-48
+              md:w-56
+              lg:w-[9vw]
               px-3
               py-2
               rounded-md
@@ -321,6 +334,13 @@ const SuperAdminDashboard = () => {
           </div>
 
           {/* Cards */}
+          {loading ? (
+            <OrgCardSkeleton count={8} />
+          ) : filteredClients.length === 0 ? (
+            <div className="flex flex-1 items-center justify-center text-white/70">
+              No organizations found
+            </div>
+          ) : (
           <div
             className="
             flex-1
@@ -430,7 +450,9 @@ max-h-full
     right-0
     top-[2rem]
     z-50
-    w-[8vw]
+    w-40
+    sm:w-44
+    lg:w-[8vw]
     rounded-lg
     overflow-hidden
     border
@@ -524,6 +546,7 @@ max-h-full
               </div>
             ))}
           </div>
+          )}
         </div>
       </div>
 

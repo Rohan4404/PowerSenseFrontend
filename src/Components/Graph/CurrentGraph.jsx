@@ -3,10 +3,11 @@ import Highcharts from "highcharts/highstock";
 import HighchartsReact from "highcharts-react-official";
 import { getSensorData } from "../../api/Service";
 import { useSensorSocket } from "../../socket/useSensorSocket";
+import LoadingSpinner from "../common/LoadingSpinner";
 
 function CurrentGraph({ tableName, selectedDate }) {
 
-  const { graphData, minThreshold, maxThreshold } = useSensorSocket(
+  const { graphData, minThreshold, maxThreshold, isLoading } = useSensorSocket(
     tableName,
     selectedDate,
   );
@@ -14,6 +15,14 @@ function CurrentGraph({ tableName, selectedDate }) {
  
 
   const data = graphData;
+
+  if (isLoading && !graphData.length) {
+    return (
+      <div className="w-full h-full flex items-center justify-center">
+        <LoadingSpinner size="md" message="Loading chart data..." />
+      </div>
+    );
+  }
 
   if (!graphData.length) {
     return (
@@ -28,9 +37,6 @@ function CurrentGraph({ tableName, selectedDate }) {
       backgroundColor: "transparent",
       spacing: [0, 0, 0, 0],
       margin: [15, 15, 30, 80],
-      style: {
-        overflow: "visible",
-      },
     },
     time: {
       useUTC: false,
@@ -46,6 +52,8 @@ function CurrentGraph({ tableName, selectedDate }) {
 
     navigator: {
       enabled: true,
+      height: 25,
+      margin: 0,
       outlineColor: "#4B5563",
       maskFill: "rgba(59,130,246,0.2)",
     },
@@ -140,49 +148,28 @@ function CurrentGraph({ tableName, selectedDate }) {
         ],
       },
     ],
-    scrollbar: { enabled: true },
     tooltip: {
-      tooltip: {
-        outside: true,
-        shared: false,
-        useHTML: true,
-        zIndex: 9999,
-
-        backgroundColor: "#111827",
-        borderColor: "#374151",
-
-        style: {
-          color: "#fff",
-        },
-
-        formatter() {
-          return `
-      <div style="padding:4px">
-        <div style="margin-bottom:6px;font-weight:bold">
-          ${this.point.timestamp || ""}
-        </div>
-
-        <div style="color:#22ff55">
-          Current:
-          <b>${Number(this.y).toFixed(2)} A</b>
-        </div>
-      </div>
-    `;
-        },
-      },
+      outside: true,
+      split: false,
       shared: false,
       useHTML: true,
+      followPointer: true,
+      stickOnContact: true,
       backgroundColor: "#111827",
       borderColor: "#374151",
+      borderWidth: 1,
       style: {
         color: "#fff",
       },
-
       formatter() {
+        const timestamp =
+          this.point?.timestamp ||
+          (this.point?.x ? new Date(this.point.x).toLocaleString() : "");
+
         return `
       <div style="padding:4px">
         <div style="margin-bottom:6px;font-weight:bold">
-          ${this.point.custom?.timestamp || this.point.timestamp || ""}
+          ${timestamp}
         </div>
 
         <div style="color:#22ff55">
@@ -196,11 +183,6 @@ function CurrentGraph({ tableName, selectedDate }) {
 
     legend: {
       enabled: false,
-    },
-    navigator: {
-      enabled: true,
-      height: 25,
-      margin: 0,
     },
 
     series: [

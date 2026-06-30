@@ -16,6 +16,7 @@ import { FaEye, FaDownload, FaPowerOff } from "react-icons/fa";
 import { FaPen } from "react-icons/fa6";
 import { MdDelete } from "react-icons/md";
 import MachineStatusConfirmModal from "./common/MachineStatusConfirmModal";
+import PageContentSkeleton from "./common/LoadingSkeleton";
 
 const AdminUserDashboard = () => {
   const navigate = useNavigate();
@@ -35,6 +36,7 @@ const AdminUserDashboard = () => {
 
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true);
       const clientId = sessionStorage.getItem("clientId");
       if (!clientId) {
         toast.error("No client selected");
@@ -134,14 +136,22 @@ const AdminUserDashboard = () => {
       min-h-0
       flex
       flex-col
-      gap-[2vh]
-      px-[4.5vw]
-      py-[2vh]
+      gap-4
+      lg:gap-[2vh]
+      px-4
+      md:px-6
+      lg:px-[4.5vw]
+      py-4
+      lg:py-[2vh]
+      overflow-y-auto
+      lg:overflow-hidden
     "
       >
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <h1 className="text-[1.3vw] font-semibold">Admin Dashboard</h1>
+        <div className="flex items-center justify-between shrink-0">
+          <h1 className="text-lg md:text-xl lg:text-[1.3vw] font-semibold">
+            Admin Dashboard
+          </h1>
 
           {/* <button
             className="
@@ -165,28 +175,40 @@ const AdminUserDashboard = () => {
           </button> */}
         </div>
 
+        {loading ? (
+          <PageContentSkeleton variant="dashboard" />
+        ) : (
+          <>
         {/* Stats */}
-        <div className="flex gap-[0.5vw]">
+        <div className="flex flex-col sm:flex-row gap-2 lg:gap-[0.5vw] shrink-0">
           <div
-            className="flex-1 rounded-[0.5vw] px-[1vw] py-[1vh] flex items-center justify-between"
+            className="flex-1 rounded-lg lg:rounded-[0.5vw] px-4 py-3 lg:px-[1vw] lg:py-[1vh] flex items-center justify-between"
             style={{
               background:
                 "linear-gradient(90deg, rgba(44, 76, 92, 0.2) 0%, rgba(93, 160, 194, 0.2) 100%)",
             }}
           >
-            <span className="text-[1.4vw]">Total Machines</span>
-            <span className="text-[2vw] font-bold">{cards.length}</span>
+            <span className="text-sm md:text-base lg:text-[1.4vw]">
+              Total Machines
+            </span>
+            <span className="text-xl md:text-2xl lg:text-[2vw] font-bold">
+              {cards.length}
+            </span>
           </div>
 
           <div
-            className="flex-1 rounded-[0.5vw] px-[1vw] py-[1vh] flex items-center justify-between"
+            className="flex-1 rounded-lg lg:rounded-[0.5vw] px-4 py-3 lg:px-[1vw] lg:py-[1vh] flex items-center justify-between"
             style={{
               background:
                 "linear-gradient(90deg, rgba(44, 76, 92, 0.2) 0%, rgba(93, 160, 194, 0.2) 100%)",
             }}
           >
-            <span className="text-[1.4vw]">Active Machines</span>
-            <span className="text-[2vw] font-bold">{cards.length}</span>
+            <span className="text-sm md:text-base lg:text-[1.4vw]">
+              Active Machines
+            </span>
+            <span className="text-xl md:text-2xl lg:text-[2vw] font-bold">
+              {cards.filter((c) => c.active).length}
+            </span>
           </div>
         </div>
 
@@ -194,28 +216,38 @@ const AdminUserDashboard = () => {
         <div
           className="
         flex-[0.4]
-        min-h-0
+        min-h-[200px]
+        lg:min-h-0
         bg-[#132D3A80]
-        rounded-[0.6vw]
-        p-[1vh]
+        rounded-xl
+        lg:rounded-[0.6vw]
+        p-3
+        lg:p-[1vh]
         flex
         flex-col
       "
         >
-          <div className="flex items-center justify-between mb-[1vh]">
-            <h2 className="text-[1.3vw] font-semibold">List of Machines</h2>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3 lg:mb-[1vh] shrink-0">
+            <h2 className="text-base md:text-lg lg:text-[1.3vw] font-semibold">
+              List of Machines
+            </h2>
 
             <button
               onClick={() => setIsAddMachineModalOpen(true)}
               className="
               flex
               items-center
+              justify-center
     border
     border-[#10C2BD]
-    rounded-[0.3vw]
-    px-[0.6vw]
-    py-[0.7vh]
-    text-[1vw]
+    rounded-md
+    lg:rounded-[0.3vw]
+    px-3
+    py-2
+    lg:px-[0.6vw]
+    lg:py-[0.7vh]
+    text-sm
+    lg:text-[1vw]
     text-white
     font-medium
     hover:opacity-90
@@ -227,7 +259,7 @@ const AdminUserDashboard = () => {
               }}
             >
               <FaPlus />
-              <span className="ml-[0.5vw]">Add Machine</span>
+              <span className="ml-2 lg:ml-[0.5vw]">Add Machine</span>
             </button>
           </div>
 
@@ -237,23 +269,36 @@ const AdminUserDashboard = () => {
           min-h-0
           overflow-y-auto
           grid
-          grid-cols-3
-          gap-[0.8vw]
-          pr-[0.3vw]
+          grid-cols-1
+          sm:grid-cols-2
+          lg:grid-cols-3
+          gap-3
+          lg:gap-[0.8vw]
+          pr-1
+          lg:pr-[0.3vw]
         "
           >
-            {cards.map((card) => (
+            {cards.length === 0 ? (
+              <div className="col-span-full flex items-center justify-center h-32 text-white/70 text-sm lg:text-[1vw]">
+                No machines added yet.
+              </div>
+            ) : (
+            cards.map((card) => (
               <div
                 key={card.machine_id}
                 onClick={() => handleViewMachine(card.machine_id)}
                 className="
     relative
-    max-h-[9vh]
+    min-h-[64px]
+    lg:max-h-[9vh]
     cursor-pointer
-    border-[0.15vw]
+    border
+    lg:border-[0.15vw]
     border-[#546972]
-    rounded-[0.4vw]
-    p-[0.8vw]
+    rounded-lg
+    lg:rounded-[0.4vw]
+    p-3
+    lg:p-[0.8vw]
     flex
     items-center
   "
@@ -262,10 +307,14 @@ const AdminUserDashboard = () => {
                     "linear-gradient(90deg, rgba(44, 76, 92, 0.2) 0%, rgba(93, 160, 194, 0.2) 100%)",
                 }}
               >
-                <div className="flex items-center gap-[0.8vw]">
-                  <img src={machineicon} alt="" className="w-[3vw] h-[3vw]" />
+                <div className="flex items-center gap-3 lg:gap-[0.8vw]">
+                  <img
+                    src={machineicon}
+                    alt=""
+                    className="w-10 h-10 lg:w-[3vw] lg:h-[3vw] shrink-0"
+                  />
 
-                  <span className="text-[1.1vw] font-medium">
+                  <span className="text-sm md:text-base lg:text-[1.1vw] font-medium truncate">
                     {card.machine_name}
                   </span>
                 </div>
@@ -291,7 +340,7 @@ const AdminUserDashboard = () => {
                   }}
                 /> */}
 
-                <div className="absolute top-[0.5vw] right-[0.5vw] z-100">
+                <div className="absolute top-2 right-2 lg:top-[0.5vw] lg:right-[0.5vw] z-100">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -307,17 +356,20 @@ const AdminUserDashboard = () => {
     transition
   "
                   >
-                    <BsThreeDotsVertical className="text-white text-[1vw]" />
+                    <BsThreeDotsVertical className="text-white text-base lg:text-[1vw]" />
                   </button>
 
                   {openMenu === card.machine_id && (
                     <div
                       className="
         absolute
-        top-[1.5vw]
+        top-8
+        lg:top-[1.5vw]
         right-0
-        w-[10vw]
-        rounded-[0.4vw]
+        w-36
+        lg:w-[10vw]
+        rounded-lg
+        lg:rounded-[0.4vw]
         border
         border-[#387A92]
         overflow-hidden
@@ -411,7 +463,8 @@ const AdminUserDashboard = () => {
                   )}
                 </div>
               </div>
-            ))}
+            ))
+            )}
           </div>
         </div>
 
@@ -419,20 +472,23 @@ const AdminUserDashboard = () => {
         <div
           className="
         flex-[0.6]
-        min-h-0
+        min-h-[200px]
+        lg:min-h-0
         bg-[#132D3A80]
-        rounded-[0.6vw]
-        p-[1vh]
+        rounded-xl
+        lg:rounded-[0.6vw]
+        p-3
+        lg:p-[1vh]
         flex
         flex-col
       "
         >
-          <h2 className="text-[1.3vw] font-semibold mb-[1vh]">
+          <h2 className="text-base md:text-lg lg:text-[1.3vw] font-semibold mb-3 lg:mb-[1vh] shrink-0">
             APIs for Hardware
           </h2>
 
-          <div className="flex-1 min-h-0 overflow-y-auto pr-[0.3vw]">
-            <table className="w-full border-separate border-spacing-y-[0.4vh]">
+          <div className="flex-1 min-h-0 overflow-x-auto overflow-y-auto pr-1 lg:pr-[0.3vw]">
+            <table className="w-full min-w-[400px] border-separate border-spacing-y-2 lg:border-spacing-y-[0.4vh]">
               <thead
                 className="sticky top-0 z-20"
                 style={{
@@ -448,7 +504,7 @@ const AdminUserDashboard = () => {
                   }}
                 >
                   <th
-                    className="py-[1vh] text-[1.1vw] rounded-l-[0.2vw]"
+                    className="py-2 lg:py-[1vh] text-sm lg:text-[1.1vw] rounded-l-md lg:rounded-l-[0.2vw]"
                     style={{
                       borderTop: "1px solid #387A92",
                       borderBottom: "1px solid #387A92",
@@ -458,7 +514,7 @@ const AdminUserDashboard = () => {
                   </th>
 
                   <th
-                    className="py-[1vh] text-[1.1vw] rounded-r-[0.2vw]"
+                    className="py-2 lg:py-[1vh] text-sm lg:text-[1.1vw] rounded-r-md lg:rounded-r-[0.2vw]"
                     style={{
                       borderTop: "1px solid #387A92",
                       borderBottom: "1px solid #387A92",
@@ -470,7 +526,17 @@ const AdminUserDashboard = () => {
               </thead>
 
               <tbody>
-                {cards.map((card) => (
+                {cards.length === 0 ? (
+                  <tr>
+                    <td
+                      colSpan="2"
+                      className="py-4 text-center text-white/70 text-sm"
+                    >
+                      No machines found
+                    </td>
+                  </tr>
+                ) : (
+                cards.map((card) => (
                   <tr
                     key={card.machine_id}
                     className="border border-[#387A92]"
@@ -501,11 +567,14 @@ const AdminUserDashboard = () => {
                       {apiURL2}/sensor/data/{card.table_name}
                     </td>
                   </tr>
-                ))}
+                ))
+                )}
               </tbody>
             </table>
           </div>
         </div>
+          </>
+        )}
       </div>
 
       {isAddMachineModalOpen && (

@@ -185,31 +185,31 @@ function DownloadReport({ onClose, machineId }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
       <div
-        className="relative w-[32vw] min-w-[600px] rounded-[0.6vw] border border-[#A7B7C0] px-[1vw] py-[1vh]"
+        className="relative w-full max-w-[600px] lg:w-[32vw] lg:min-w-[600px] max-h-[90vh] overflow-y-auto rounded-xl lg:rounded-[0.6vw] border border-[#A7B7C0] px-4 py-5 lg:px-[1vw] lg:py-[1vh]"
         style={{
           background: "linear-gradient(180deg, #2C4C5C 21.63%, #172932 77.88%)",
         }}
       >
         <button
           onClick={onClose}
-          className="absolute right-[0.8vw] top-[0.8vw] text-white text-[1.2vw] hover:text-red-400"
+          className="absolute right-3 top-3 lg:right-[0.8vw] lg:top-[0.8vw] text-white text-xl lg:text-[1.2vw] hover:text-red-400"
         >
           <IoClose />
         </button>
 
-        <h2 className="text-[1.4vw] font-bold text-white mb-[2vh]">
+        <h2 className="text-lg md:text-xl lg:text-[1.4vw] font-bold text-white mb-4 lg:mb-[2vh] pr-8">
           Download Machine Report
         </h2>
 
         {/* Start Date */}
-        <div className="mb-[2vh]">
+        <div className="mb-4 lg:mb-[2vh]">
           <label
             htmlFor="startDate"
-            className="block text-white text-[1vw] font-medium mb-[0.7vh]"
+            className="block text-white text-sm lg:text-[1vw] font-medium mb-1.5 lg:mb-[0.7vh]"
           >
-            From Date <span className="text-red-600 text-[1vw]">*</span>
+            From Date <span className="text-red-600">*</span>
           </label>
 
           <input
@@ -220,32 +220,36 @@ function DownloadReport({ onClose, machineId }) {
             onChange={handleChange}
             className="
       w-full
-      h-[5.5vh]
-      px-[0.8vw]
-      rounded-[0.4vw]
+      h-11
+      lg:h-[5.5vh]
+      px-3
+      lg:px-[0.8vw]
+      rounded-lg
+      lg:rounded-[0.4vw]
       border
       border-[#D4DCE0]
       bg-transparent
       text-white
-      text-[0.9vw]
+      text-sm
+      lg:text-[0.9vw]
       focus:outline-none
     "
           />
 
           {errors.startDate && (
-            <p className="text-red-400 text-[0.7vw] mt-[0.5vh]">
+            <p className="text-red-400 text-xs lg:text-[0.7vw] mt-1 lg:mt-[0.5vh]">
               {errors.startDate}
             </p>
           )}
         </div>
 
         {/* End Date */}
-        <div className="mb-[2vh]">
+        <div className="mb-4 lg:mb-[2vh]">
           <label
             htmlFor="endDate"
-            className="block text-white text-[1vw] font-medium mb-[0.7vh]"
+            className="block text-white text-sm lg:text-[1vw] font-medium mb-1.5 lg:mb-[0.7vh]"
           >
-            To Date <span className="text-red-600 text-[1vw]">*</span>
+            To Date <span className="text-red-600">*</span>
           </label>
 
           <input
@@ -256,30 +260,34 @@ function DownloadReport({ onClose, machineId }) {
             onChange={handleChange}
             className="
       w-full
-      h-[5.5vh]
-      px-[0.8vw]
-      rounded-[0.4vw]
+      h-11
+      lg:h-[5.5vh]
+      px-3
+      lg:px-[0.8vw]
+      rounded-lg
+      lg:rounded-[0.4vw]
       border
       border-[#D4DCE0]
       bg-transparent
       text-white
-      text-[0.9vw]
+      text-sm
+      lg:text-[0.9vw]
       focus:outline-none
     "
           />
 
           {errors.endDate && (
-            <p className="text-red-400 text-[0.7vw] mt-[0.5vh]">
+            <p className="text-red-400 text-xs lg:text-[0.7vw] mt-1 lg:mt-[0.5vh]">
               {errors.endDate}
             </p>
           )}
         </div>
-        <div className="mb-[2vh] relative">
+        <div className="mb-4 lg:mb-[2vh] relative">
           <label
             htmlFor="format"
-            className="block text-white text-[1vw] font-medium mb-[0.7vh]"
+            className="block text-white text-sm lg:text-[1vw] font-medium mb-1.5 lg:mb-[0.7vh]"
           >
-            Select Format <span className="text-red-600 text-[1vw]">*</span>
+            Select Format <span className="text-red-600">*</span>
           </label>
 
           <select
@@ -289,14 +297,18 @@ function DownloadReport({ onClose, machineId }) {
             onChange={handleChange}
             className="
       w-full
-      h-[5.5vh]
-      px-[0.8vw]
-      rounded-[0.4vw]
+      h-11
+      lg:h-[5.5vh]
+      px-3
+      lg:px-[0.8vw]
+      rounded-lg
+      lg:rounded-[0.4vw]
       border
       border-[#D4DCE0]
       bg-transparent
       text-white
-      text-[0.9vw]
+      text-sm
+      lg:text-[0.9vw]
       appearance-none
       focus:outline-none
     "
@@ -317,7 +329,8 @@ function DownloadReport({ onClose, machineId }) {
           <IoChevronDown
             className="
       absolute
-      right-[1vw]
+      right-3
+      lg:right-[1vw]
       top-[68%]
       -translate-y-1/2
       text-white
@@ -325,10 +338,10 @@ function DownloadReport({ onClose, machineId }) {
     "
           />
         </div>
-        <div className="grid grid-cols-2 gap-[0.8vw] mt-[3vh]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-[0.8vw] mt-4 lg:mt-[3vh]">
           <button
             onClick={onClose}
-            className="h-[5vh] rounded-[0.3vw] border border-[#10C2BD] text-white font-semibold"
+            className="h-11 lg:h-[5vh] rounded-lg lg:rounded-[0.3vw] border border-[#10C2BD] text-white text-sm lg:text-base font-semibold"
             style={buttonStyle}
           >
             Cancel
@@ -336,7 +349,7 @@ function DownloadReport({ onClose, machineId }) {
           <button
             onClick={handleDownload}
             disabled={loading}
-            className="h-[5vh] rounded-[0.3vw] border border-[#10C2BD] text-white font-semibold disabled:opacity-50"
+            className="h-11 lg:h-[5vh] rounded-lg lg:rounded-[0.3vw] border border-[#10C2BD] text-white text-sm lg:text-base font-semibold disabled:opacity-50"
             style={buttonStyle}
           >
             {loading ? "Downloading..." : "Download Report"}
