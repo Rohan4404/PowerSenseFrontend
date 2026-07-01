@@ -14,16 +14,19 @@ const RegisterPage = () => {
   const navigate = useNavigate();
 
   const handleVerify = async () => {
-    if (!email) {
-      toast.error("Please enter email or phone.");
+    const trimmedEmail = email.trim();
+
+    if (!trimmedEmail) {
+      toast.error("Please enter your email address.");
       return;
     }
 
     setIsLoading(true);
     try {
-      const response = await signup(email);
+      const response = await signup(trimmedEmail);
       if (response.success) {
         toast.success("OTP sent successfully");
+        setEmail(trimmedEmail);
         setOtpVisible(true);
       } else {
         toast.error(response?.error || "Failed to send OTP");
@@ -50,13 +53,17 @@ const RegisterPage = () => {
       return;
     }
 
+    if (!password || !password.trim()) {
+      toast.error("Please enter a password.");
+      return;
+    }
+
     setIsLoading(true);
     try {
       const response = await verifyOtp({
-        emailOrPhone: email,
-        otp,
-        password,
-        payload: {},
+        emailOrPhone: email.trim(),
+        otp: otp.trim(),
+        password: password.trim(),
       });
 
       if (response.success) {
@@ -261,7 +268,8 @@ text-center"
           onSubmit={handleRegister}
           className="mt-[4vh] flex flex-col gap-[2vh]"
         >
-          {/* Email */}
+          {/* Email — step 1 only */}
+          {!otpVisible && (
           <div>
             <label
               className="block text-white mb-[0.8vh] text-[14px]
@@ -274,11 +282,11 @@ lg:text-[1vw]"
 
             <div className="relative">
               <input
-                type="text"
+                type="email"
                 placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                disabled={isLoading || otpVisible}
+                disabled={isLoading}
                 className="
     w-full
     h-[52px]
@@ -312,7 +320,7 @@ lg:text-[1vw]"
   "
               />
 
-              {email && !otpVisible && (
+              {email.trim() && (
                 <button
                   type="button"
                   onClick={handleVerify}
@@ -336,24 +344,32 @@ lg:text-[0.8vw]
                   hover:opacity-90
                 "
                 >
-                  Verify
+                  {isLoading ? "Sending..." : "Verify"}
                 </button>
               )}
             </div>
           </div>
+          )}
 
-          {/* OTP */}
+          {/* OTP + Password — step 2 after OTP sent */}
           {otpVisible && (
-            <div>
-              <label className="block text-white mb-[0.8vh] text-[1vw]">
-                OTP
-              </label>
+            <>
+          <div>
+            <label
+              className="block text-white mb-[0.8vh] text-[14px]
+sm:text-[15px]
+md:text-[16px]
+lg:text-[1vw]"
+            >
+              OTP
+            </label>
 
               <input
                 type="text"
                 placeholder="Enter OTP"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
+                disabled={isLoading}
                 className="
     w-full
 
@@ -385,10 +401,8 @@ lg:text-[0.8vw]
   "
                 required
               />
-            </div>
-          )}
+          </div>
 
-          {/* Password */}
           <div>
             <label
               className="block text-white mb-[0.8vh] text-[14px]
@@ -402,6 +416,9 @@ lg:text-[1vw]"
             <input
               type="password"
               placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={isLoading}
               className="
     w-full
     h-[52px]
@@ -430,10 +447,14 @@ lg:text-[1vw]"
     focus:outline-none
     focus:border-[#00D1D1]
   "
+              required
             />
           </div>
+            </>
+          )}
 
-          {/* Sign Up Button */}
+          {/* Sign Up Button — step 2 only */}
+          {otpVisible && (
           <button
             type="submit"
             disabled={isLoading}
@@ -461,6 +482,22 @@ lg:text-[1.1vw]
           >
             {isLoading ? "Signing up..." : "Sign Up"}
           </button>
+          )}
+
+          {otpVisible && (
+            <button
+              type="button"
+              onClick={() => {
+                setOtpVisible(false);
+                setOtp("");
+                setPassword("");
+              }}
+              disabled={isLoading}
+              className="text-[#00D1D1] text-sm hover:underline text-center lg:text-start"
+            >
+              Change email
+            </button>
+          )}
 
           {/* Login Link */}
           <p

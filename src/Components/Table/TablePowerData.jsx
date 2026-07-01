@@ -2,79 +2,117 @@ import React, { useEffect, useState } from "react";
 import { useSensorSocket } from "../../socket/useSensorSocket";
 import LoadingSpinner from "../common/LoadingSpinner";
 
+const VOLTAGE = 220;
+const POWER_FACTOR = 0.9;
+const DEFAULT_SAMPLE_INTERVAL_SEC = 5;
+const MAX_SAMPLE_INTERVAL_SEC = 120;
+
+const calcPowerKW = (current) =>
+  (VOLTAGE * Number(current || 0) * POWER_FACTOR) / 1000;
+
+const parseTimestamp = (timestamp) => {
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+
+const formatClockTime = (date) =>
+  date.toLocaleTimeString("en-GB", { hour12: false });
+
+const aggregateHourlyPowerData = (rawData) => {
+  const hourlyBuckets = {};
+
+  rawData.forEach((item) => {
+    const timestamp = parseTimestamp(item.timestamp);
+    if (!timestamp) return;
+
+    const hourKey = timestamp.getHours();
+
+    if (!hourlyBuckets[hourKey]) {
+      hourlyBuckets[hourKey] = [];
+    }
+
+    hourlyBuckets[hourKey].push(item);
+  });
+
+  return Object.entries(hourlyBuckets)
+    .map(([hour, readings]) => {
+      readings.sort(
+        (a, b) =>
+          parseTimestamp(a.timestamp).getTime() -
+          parseTimestamp(b.timestamp).getTime(),
+      );
+
+      let totalEnergyKWh = 0;
+      let peakPowerKW = 0;
+
+      readings.forEach((reading) => {
+        peakPowerKW = Math.max(peakPowerKW, calcPowerKW(reading.current));
+      });
+
+      if (readings.length === 1) {
+        totalEnergyKWh =
+          calcPowerKW(readings[0].current) *
+          (DEFAULT_SAMPLE_INTERVAL_SEC / 3600);
+      } else {
+        for (let index = 0; index < readings.length - 1; index++) {
+          const current = parseTimestamp(readings[index].timestamp);
+          const next = parseTimestamp(readings[index + 1].timestamp);
+
+          if (!current || !next) continue;
+
+          const deltaSec = (next.getTime() - current.getTime()) / 1000;
+
+          if (deltaSec <= 0 || deltaSec > MAX_SAMPLE_INTERVAL_SEC) continue;
+
+          const powerKW = calcPowerKW(readings[index].current);
+          totalEnergyKWh += powerKW * (deltaSec / 3600);
+        }
+      }
+
+      const firstTimestamp = parseTimestamp(readings[0].timestamp);
+      const lastTimestamp = parseTimestamp(
+        readings[readings.length - 1].timestamp,
+      );
+
+      const durationMs = Math.max(
+        0,
+        lastTimestamp.getTime() - firstTimestamp.getTime(),
+      );
+
+      const durationMin =
+        readings.length === 1
+          ? DEFAULT_SAMPLE_INTERVAL_SEC / 60
+          : durationMs > 0
+            ? durationMs / 60000
+            : DEFAULT_SAMPLE_INTERVAL_SEC / 60;
+
+      const durationHours = durationMin / 60;
+
+      const avgPowerKW =
+        durationHours > 0
+          ? totalEnergyKWh / durationHours
+          : calcPowerKW(readings[0].current);
+
+      return {
+        hour,
+        time: `${formatClockTime(firstTimestamp)} - ${formatClockTime(lastTimestamp)}`,
+        avgPower: avgPowerKW.toFixed(2),
+        peakPower: peakPowerKW.toFixed(2),
+        energyKWh: totalEnergyKWh.toFixed(3),
+        duration: durationMin.toFixed(2),
+      };
+    })
+    .sort((a, b) => Number(a.hour) - Number(b.hour));
+};
+
 function TablePowerData({ tableName, selectedDate }) {
   const [tableData, setTableData] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const { rawData, alerts, isLoading: socketLoading } = useSensorSocket(tableName, selectedDate);
-
-  // old logic
-  // const fetchTableData = async () => {
-  //   try {
-  //     if (!tableName || !selectedDate) return;
-
-  //     setLoading(true);
-
-  //     const response = await getSensorData(tableName, selectedDate);
-
-  //     if (response?.success && response?.data?.length) {
-  //       const hourlyAggregation = {};
-
-  //       response.data.forEach((item) => {
-  //         const hourKey = new Date(item.timestamp).getHours();
-
-  //         const power = (Number(item.current) * 440) / 1000;
-
-  //         if (!hourlyAggregation[hourKey]) {
-  //           hourlyAggregation[hourKey] = {
-  //             totalPower: 0,
-  //             count: 0,
-  //             timestamps: [],
-  //           };
-  //         }
-
-  //         hourlyAggregation[hourKey].totalPower += power;
-  //         hourlyAggregation[hourKey].count++;
-  //         hourlyAggregation[hourKey].timestamps.push(item.timestamp);
-  //       });
-
-  //       const result = Object.entries(hourlyAggregation).map(([hour, data]) => {
-  //         data.timestamps.sort((a, b) => new Date(a) - new Date(b));
-
-  //         const fromTime = data.timestamps[0].split(" ")[1];
-
-  //         const toTime =
-  //           data.timestamps[data.timestamps.length - 1].split(" ")[1];
-
-  //         const parseTime = (str) => {
-  //           const [h, m, s] = str.split(":").map(Number);
-  //           return h * 60 + m + s / 60;
-  //         };
-
-  //         const duration = Math.abs(
-  //           parseTime(toTime) - parseTime(fromTime),
-  //         ).toFixed(2);
-
-  //         return {
-  //           hour,
-  //           time: `${fromTime} - ${toTime}`,
-  //           totalPower: data.totalPower.toFixed(2),
-  //           unit: (data.totalPower / data.count).toFixed(2),
-  //           duration,
-  //         };
-  //       });
-
-  //       setTableData(result);
-  //     } else {
-  //       setTableData([]);
-  //     }
-  //   } catch (error) {
-  //     console.error(error);
-  //     setTableData([]);
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
+  const { rawData, isLoading: socketLoading } = useSensorSocket(
+    tableName,
+    selectedDate,
+  );
 
   useEffect(() => {
     if (!rawData?.length) {
@@ -84,91 +122,7 @@ function TablePowerData({ tableName, selectedDate }) {
     }
 
     setLoading(true);
-
-    const hourlyAggregation = {};
-
-    rawData.forEach((item) => {
-      const hourKey = new Date(item.timestamp).getHours();
-
-      const powerFactor = 0.8;
-
-      const powerKW =
-        (1.732 * Number(item.current || 0) * 440 * powerFactor) / 1000;
-
-      // Assuming one record every 5 seconds
-      const energyKWh = powerKW * (5 / 3600);
-
-      // if (!hourlyAggregation[hourKey]) {
-      //   hourlyAggregation[hourKey] = {
-      //     totalEnergy: 0,
-      //     timestamps: [],
-      //   };
-      // }
-
-      // hourlyAggregation[hourKey].totalEnergy += energyKWh;
-
-      // hourlyAggregation[hourKey].timestamps.push(item.timestamp);
-
-      if (!hourlyAggregation[hourKey]) {
-        hourlyAggregation[hourKey] = {
-          totalEnergy: 0,
-          totalPower: 0,
-          count: 0,
-          peakPower: 0,
-          timestamps: [],
-        };
-      }
-
-      hourlyAggregation[hourKey].totalEnergy += energyKWh;
-
-      hourlyAggregation[hourKey].totalPower += powerKW;
-      hourlyAggregation[hourKey].count += 1;
-
-      hourlyAggregation[hourKey].peakPower = Math.max(
-        hourlyAggregation[hourKey].peakPower,
-        powerKW,
-      );
-
-      hourlyAggregation[hourKey].timestamps.push(item.timestamp);
-    });
-
-    const result = Object.entries(hourlyAggregation).map(([hour, data]) => {
-      data.timestamps.sort((a, b) => new Date(a) - new Date(b));
-
-      const fromTime = data.timestamps[0]?.split(" ")[1] || "--";
-
-      const toTime =
-        data.timestamps[data.timestamps.length - 1]?.split(" ")[1] || "--";
-
-      const parseTime = (str) => {
-        const [h, m, s] = str.split(":").map(Number);
-
-        return h * 60 + m + s / 60;
-      };
-
-      const duration = Math.abs(
-        parseTime(toTime) - parseTime(fromTime),
-      ).toFixed(2);
-
-      return {
-        hour,
-        time: `${fromTime} - ${toTime}`,
-
-        // Existing values (unchanged)
-        totalPower: data.totalEnergy.toFixed(3),
-        unit: data.totalEnergy.toFixed(3),
-
-        // New values
-        avgPower: (data.totalPower / data.count).toFixed(2),
-        peakPower: data.peakPower.toFixed(2),
-
-        duration,
-      };
-    });
-
-    result.sort((a, b) => Number(a.hour) - Number(b.hour));
-
-    setTableData(result);
+    setTableData(aggregateHourlyPowerData(rawData));
     setLoading(false);
   }, [rawData]);
 
@@ -350,7 +304,7 @@ function TablePowerData({ tableName, selectedDate }) {
                   border-[#387A92]
                 "
                 >
-                  {row.unit} kWh
+                  {row.energyKWh} kWh
                 </td>
 
                 <td
